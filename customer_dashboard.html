@@ -1,0 +1,26 @@
+
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<nav class="navbar"><h2>Customer</h2><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('logout') }}">Logout</a></nav>
+<div class="container"><h1>Welcome, {{ current_user.username }}</h1>
+<section class="products">
+  {% for p in products %}
+    <div class="card">
+      <img src="{{ p.image_url }}"><h3>{{ p.title }}</h3><p>{{ p.description }}</p><p class="price">${{ '%.2f'|format(p.price) }}</p>
+      <form method="POST" action="{{ url_for('cart_add', product_id=p.id) }}"><button type="submit">Add to cart</button></form>
+    </div>
+  {% endfor %}
+</section>
+<aside class="cart"><h3>Your Cart</h3>
+  {% if cart %}
+    <ul>
+    {% for pid, qty in cart.items() %}
+      {% set prod = namespace(item=products|selectattr('id','equalto', (pid|int))|first) %}
+      <li>{{ prod.item.title }} x {{ qty }}
+        <form style="display:inline" method="POST" action="{{ url_for('cart_remove', product_id=pid) }}"><button>Remove</button></form>
+      </li>
+    {% endfor %}
+    </ul>
+    <p>Total: ${{ '%.2f'|format(total) }}</p>
+  {% else %}<p>Cart is empty</p>{% endif %}
+</aside></div></body></html>

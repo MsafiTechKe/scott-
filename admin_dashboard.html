@@ -1,0 +1,10 @@
+
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Admin</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<nav class="navbar"><h2>Admin Panel</h2><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('logout') }}">Logout</a></nav>
+<div class="container"><h1>Admin</h1>
+<section><h3>Users</h3><ul>{% for u in users %}<li>{{ u.username }} ({{ u.role }})</li>{% endfor %}</ul></section>
+<section><h3>Products <a href="{{ url_for('admin_new_product') }}">[Add New]</a></h3>
+  <ul>{% for p in products %}<li>{{ p.title }} - ${{ '%.2f'|format(p.price) }} <a href="{{ url_for('admin_edit_product', pid=p.id) }}">Edit</a>
+  <form style="display:inline" method="POST" action="{{ url_for('admin_delete_product', pid=p.id) }}"><button>Delete</button></form></li>{% endfor %}</ul>
+</section></div></body></html>

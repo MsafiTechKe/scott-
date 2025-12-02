@@ -1,0 +1,10 @@
+
+<!doctype html><html><head><meta charset="utf-8"><title>Product</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<div class="form-container"><h2>{{ 'Edit' if product else 'New' }} Product</h2>
+<form method="POST">
+<input name="title" placeholder="Title" value="{{ product.title if product else '' }}" required>
+<input name="image_url" placeholder="Image URL" value="{{ product.image_url if product else '' }}" required>
+<textarea name="description" placeholder="Description">{{ product.description if product else '' }}</textarea>
+<input name="price" placeholder="Price" value="{{ product.price if product else '' }}" required>
+<button type="submit">Save</button>
+</form></div></body></html>

@@ -1,0 +1,35 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Scott's Tech Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>Scott's E-Commerce</h2>
+    <div class="navlinks">
+    {% if current_user.is_authenticated %}
+      <span>Hi {{ current_user.username }}</span>
+      {% if current_user.role=='admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% else %}<a href="{{ url_for('customer_dashboard') }}">Dashboard</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+    </div>
+  </nav>
+  <header class="hero"><h1>Robots 🤖 • Laptops 💻</h1><p>Scott's Tech Store</p></header>
+  <section class="products">
+    {% for p in products %}
+    <div class="card">
+      <img src="{{ p.image_url }}" alt="{{ p.title }}">
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description }}</p>
+      <p class="price">${{ '%.2f'|format(p.price) }}</p>
+    </div>
+    {% endfor %}
+  </section>
+</body>
+</html>
